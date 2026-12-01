@@ -99,17 +99,13 @@ class MainActivity : AppCompatActivity() {
                     action = LyricsOverlayService.ACTION_STOP
                 })
             } else {
+                // Bridge 127.0.0.1:47321 works for LyricsFlow inside Minecraft even without overlay/notif permissions!
                 if (!hasNotificationAccess()) {
-                    Toast.makeText(this, "Aktifkan dulu Akses Notifikasi agar bisa baca Auralys!", Toast.LENGTH_LONG).show()
-                    startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
-                    return@setOnClickListener
-                }
-                if (!Settings.canDrawOverlays(this)) {
-                    Toast.makeText(this, "Aktifkan dulu izin Tampil di Atas Aplikasi Lain!", Toast.LENGTH_LONG).show()
-                    startActivity(
-                        Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
-                    )
-                    return@setOnClickListener
+                    Toast.makeText(
+                        this,
+                        "Bridge In-Game Minecraft aktif! (Untuk auto-sync Auralys, buka Akses Notifikasi)",
+                        Toast.LENGTH_LONG,
+                    ).show()
                 }
                 val startIntent = Intent(this, LyricsOverlayService::class.java).apply {
                     action = LyricsOverlayService.ACTION_START

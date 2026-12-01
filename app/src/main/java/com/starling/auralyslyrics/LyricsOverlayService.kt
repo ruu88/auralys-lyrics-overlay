@@ -75,11 +75,16 @@ class LyricsOverlayService : Service() {
         }
 
         if (!Settings.canDrawOverlays(this)) {
-            stopSelf()
-            return START_NOT_STICKY
+            // Still run In-Game Bridge (127.0.0.1:47321) for LyricsFlow inside Minecraft!
+            startForegroundNotification()
+            LocalBridgeServer.start()
+            TrackBus.setServiceRunning(true)
+            startLoops()
+            return START_STICKY
         }
 
         startForegroundNotification()
+        LocalBridgeServer.start()
         attachOverlayIfNeeded()
         applyOverlayStyle()
         TrackBus.setServiceRunning(true)
@@ -89,6 +94,7 @@ class LyricsOverlayService : Service() {
 
     override fun onDestroy() {
         super.onDestroy()
+        LocalBridgeServer.stop()
         TrackBus.setServiceRunning(false)
         scope.cancel()
         overlayView?.let { v ->
