@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_dark">#0F1118</color>
+    <color name="bg_card">#161A24</color>
+    <color name="stroke_card">#2E3546</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#9CA3AF</color>
+    <color name="accent_white">#FFFFFF</color>
+    <color name="accent_orange">#F9801D</color>
+    <color name="status_ok">#22C55E</color>
+    <color name="status_warn">#F59E0B</color>
+</resources>
