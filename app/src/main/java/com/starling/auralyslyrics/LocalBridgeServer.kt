@@ -85,6 +85,9 @@ object LocalBridgeServer {
             }
         }
 
+        val localTime = java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault())
+            .format(java.util.Date())
+
         return JSONObject().apply {
             put("app", track.appLabel)
             put("title", track.title)
@@ -94,6 +97,7 @@ object LocalBridgeServer {
             put("durationMs", track.durationMs)
             put("currentLine", cur)
             put("nextLine", nxt)
+            put("localTime", localTime)
             put("lrc", lrcText)
         }.toString()
     }

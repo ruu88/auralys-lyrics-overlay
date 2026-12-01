@@ -175,6 +175,13 @@ class MainActivity : AppCompatActivity() {
             OverlayPrefs.setShowBgPill(this, isChecked)
             notifyStyleChanged()
         }
+
+        val switchFloating = findViewById<Switch>(R.id.switchFloatingOverlay)
+        switchFloating.isChecked = OverlayPrefs.getShowFloatingOverlay(this)
+        switchFloating.setOnCheckedChangeListener { _, isChecked ->
+            OverlayPrefs.setShowFloatingOverlay(this, isChecked)
+            notifyStyleChanged()
+        }
     }
 
     private fun observeState() {

@@ -300,6 +300,16 @@
                 android:text="Background gelap transparan di belakang teks"
                 android:textColor="@color/text_primary"
                 android:textSize="13sp" />
+
+            <Switch
+                android:id="@+id/switchFloatingOverlay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:checked="false"
+                android:text="Tampilkan Floating Overlay Android (matikan agar tidak double di Starling)"
+                android:textColor="@color/accent_orange"
+                android:textSize="13sp" />
         </LinearLayout>
 
     </LinearLayout>

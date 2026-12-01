@@ -11,6 +11,7 @@ object OverlayPrefs {
     private const val KEY_SHOW_NEXT = "show_next_line"
     private const val KEY_SHOW_BG = "show_bg_pill"
     private const val KEY_OFFSET_MS = "offset_ms"
+    private const val KEY_SHOW_FLOATING_OVERLAY = "show_floating_overlay"
 
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
@@ -43,5 +44,13 @@ object OverlayPrefs {
     fun getOffsetMs(context: Context): Int = prefs(context).getInt(KEY_OFFSET_MS, 0)
     fun setOffsetMs(context: Context, value: Int) {
         prefs(context).edit().putInt(KEY_OFFSET_MS, value.coerceIn(-5000, 5000)).apply()
+    }
+
+    /** Default OFF so lyrics never double when using LyricsFlow inside Starling Minecraft! */
+    fun getShowFloatingOverlay(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_SHOW_FLOATING_OVERLAY, false)
+
+    fun setShowFloatingOverlay(context: Context, value: Boolean) {
+        prefs(context).edit().putBoolean(KEY_SHOW_FLOATING_OVERLAY, value).apply()
     }
 }
